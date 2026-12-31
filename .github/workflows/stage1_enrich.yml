@@ -1,0 +1,39 @@
+name: "Stage 1 - 补全每日可勾选清单"
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "目标日期 YYYY-MM-DD（留空默认北京时间今天）"
+        required: false
+        default: ""
+  # 如需每天北京时间 08:40 自动跑一次（紧接 08:30 搜集脚本之后），取消下面两行注释：
+  # schedule:
+  #   - cron: "40 0 * * *"
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Stage 1 Enrich
+        env:
+          ONEDRIVE_CLIENT_ID: ${{ secrets.ONEDRIVE_CLIENT_ID }}
+          ONEDRIVE_REFRESH_TOKEN: ${{ secrets.ONEDRIVE_REFRESH_TOKEN }}
+          ONEDRIVE_CLIENT_SECRET: ${{ secrets.ONEDRIVE_CLIENT_SECRET }}
+          ONEDRIVE_DIR: ${{ secrets.ONEDRIVE_DIR }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python scripts/stage1_enrich.py --date "${{ github.event.inputs.date }}"
