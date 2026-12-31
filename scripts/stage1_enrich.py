@@ -154,7 +154,7 @@ def build_frontmatter(date_str: str, status: str = "待筛选") -> str:
 def enrich_with_llm(date_str: str, cleaned_body: str, wx_details: List[Dict[str, str]]) -> str:
     api_key = os.environ["LLM_API_KEY"]
     base_url = os.environ.get("LLM_BASE_URL", "").strip() or None
-    model = os.environ.get("LLM_MODEL", "deepseek-chat")
+    model = os.environ.get("LLM_MODEL", "").strip() or "deepseek-chat"
 
     client = OpenAI(api_key=api_key, base_url=base_url)
 

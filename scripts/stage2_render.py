@@ -405,7 +405,7 @@ def send_email(
     smtp_user = os.environ.get("SMTP_USER", "").strip()
     smtp_pass = os.environ.get("SMTP_PASS", "").strip()
     mail_to = os.environ.get("MAIL_TO", "").strip() or smtp_user
-    smtp_port = int(os.environ.get("SMTP_PORT", "465"))
+    smtp_port = int(os.environ.get("SMTP_PORT", "").strip() or "465")
 
     if not (smtp_host and smtp_user and smtp_pass and mail_to):
         print("[Stage 2] SMTP secrets not fully configured; skipping email.")

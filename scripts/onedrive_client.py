@@ -23,11 +23,10 @@ class OneDriveClient:
         self.client_secret = client_secret or os.environ.get("ONEDRIVE_CLIENT_SECRET", "")
         self.base_dir = (
             base_dir
-            or os.environ.get(
-                "ONEDRIVE_DIR",
-                "应用/remotely-save/ObsidianHan/8 公众号/8-1 数智审计资讯记录",
-            )
+            or os.environ.get("ONEDRIVE_DIR", "").strip()
+            or "Apps/remotely-save/ObsidianHan/8 公众号/8-1 数智审计资讯记录"
         ).strip("/")
+        self._resolved_base_dir: Optional[str] = None
         self._access_token: Optional[str] = None
 
     def _get_token(self) -> str:
@@ -56,29 +55,50 @@ class OneDriveClient:
             headers.update(extra)
         return headers
 
-    def _encode_path(self, rel_path: str) -> str:
-        full = f"{self.base_dir}/{rel_path.lstrip('/')}" if rel_path else self.base_dir
+    def _candidate_dirs(self) -> List[str]:
+        if self._resolved_base_dir:
+            return [self._resolved_base_dir]
+        cands = [self.base_dir]
+        if self.base_dir.startswith("Apps/"):
+            cands.append("应用/" + self.base_dir[len("Apps/"):])
+        elif self.base_dir.startswith("应用/"):
+            cands.append("Apps/" + self.base_dir[len("应用/"):])
+        return cands
+
+    def _encode_full(self, base: str, rel_path: str) -> str:
+        full = f"{base}/{rel_path.lstrip('/')}" if rel_path else base
         return "/".join(urllib.parse.quote(seg, safe="") for seg in full.split("/") if seg)
 
     def list_files(self) -> List[Dict]:
-        encoded = self._encode_path("")
-        url = f"{GRAPH_BASE}/me/drive/root:/{encoded}:/children?$top=200"
-        resp = requests.get(url, headers=self._headers(), timeout=30)
-        resp.raise_for_status()
-        return resp.json().get("value", [])
+        last_err = None
+        for base in self._candidate_dirs():
+            encoded = self._encode_full(base, "")
+            url = f"{GRAPH_BASE}/me/drive/root:/{encoded}:/children?$top=200"
+            resp = requests.get(url, headers=self._headers(), timeout=30)
+            if resp.status_code == 404:
+                last_err = resp
+                continue
+            resp.raise_for_status()
+            self._resolved_base_dir = base
+            return resp.json().get("value", [])
+        raise FileNotFoundError(f"OneDrive dir not found: {self.base_dir} ({last_err})")
 
     def read_text(self, filename: str) -> str:
-        encoded = self._encode_path(filename)
-        url = f"{GRAPH_BASE}/me/drive/root:/{encoded}:/content"
-        resp = requests.get(url, headers=self._headers(), timeout=30)
-        if resp.status_code == 404:
-            raise FileNotFoundError(f"OneDrive file not found: {self.base_dir}/{filename}")
-        resp.raise_for_status()
-        resp.encoding = "utf-8"
-        return resp.text
+        for base in self._candidate_dirs():
+            encoded = self._encode_full(base, filename)
+            url = f"{GRAPH_BASE}/me/drive/root:/{encoded}:/content"
+            resp = requests.get(url, headers=self._headers(), timeout=30)
+            if resp.status_code == 404:
+                continue
+            resp.raise_for_status()
+            self._resolved_base_dir = base
+            resp.encoding = "utf-8"
+            return resp.text
+        raise FileNotFoundError(f"OneDrive file not found: {self.base_dir}/{filename}")
 
     def write_text(self, filename: str, content: str) -> None:
-        encoded = self._encode_path(filename)
+        base = self._resolved_base_dir or self.base_dir
+        encoded = self._encode_full(base, filename)
         url = f"{GRAPH_BASE}/me/drive/root:/{encoded}:/content"
         resp = requests.put(
             url,
