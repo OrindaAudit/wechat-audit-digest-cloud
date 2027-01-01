@@ -1,9 +1,7 @@
 name: "Stage 1 - 每日08:30搜集并整理写入Obsidian"
 
 on:
-  schedule:
-    # 每天北京时间 08:30（UTC 00:30）自动运行
-    - cron: "30 0 * * *"
+  # 由 Cloudflare Workers Cron (32 0 * * * = 北京时间 08:32) 调用 workflow_dispatch 触发
   workflow_dispatch:
     inputs:
       date:
