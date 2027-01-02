@@ -1,4 +1,4 @@
-name: "Stage 1 - 每日08:30搜集并整理写入Obsidian"
+name: "Stage 1A - 每日搜集新闻并写入Obsidian（保持收集中）"
 
 on:
   # 由 Cloudflare Workers Cron (32 0 * * * = 北京时间 08:32) 调用 workflow_dispatch 触发
@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Collect daily news (84 bilingual sources + Gemini Free Tier)
+      - name: Collect daily news (China & Audit-Tech focused + Gemini Free Tier)
         if: ${{ github.event.inputs.skip_collect != 'true' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -42,7 +42,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Merge & write `- [ ]` checklist to OneDrive Obsidian note
+      - name: Merge & write formatted checklist to OneDrive (status kept as 收集中)
         env:
           ONEDRIVE_CLIENT_ID: ${{ secrets.ONEDRIVE_CLIENT_ID }}
           ONEDRIVE_REFRESH_TOKEN: ${{ secrets.ONEDRIVE_REFRESH_TOKEN }}
@@ -56,4 +56,5 @@ jobs:
         run: |
           python scripts/stage1_enrich.py \
             --date "${{ github.event.inputs.date }}" \
-            --collected-json /tmp/collected_news.json
+            --collected-json /tmp/collected_news.json \
+            --status "收集中"

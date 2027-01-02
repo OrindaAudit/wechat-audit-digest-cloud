@@ -2,8 +2,9 @@
 
 专为微信公众号「数智审计.init」日更栏目设计的**纯手机端闭环方案**：
 - **数据底座不变**：继续沿用 Obsidian + `remotely-save`（OneDrive 同步）；
-- **阶段一（可选自动/手动）**：从 OneDrive 读取当日 `.md`，自动抓取微信原文、剥离 Outlook 跳转壳、按 14 栏目与文风规则补全为 `- [ ]` 勾选清单并写回 OneDrive；
-- **阶段二（手机桌面图标一键触发）**：仅提取你在手机 Obsidian 勾选的 `- [x]`（含 `!` 重要标星）条目，自动完成近 7 天查重，生成：
+- **阶段 1A（每日定时自动搜集并写入，`status: 收集中`）**：`.github/workflows/stage1_enrich.yml` 每日 08:30 自动搜集（侧重中国国内与审计科技）并与 Obsidian 当日已有内容合并整理格式，写入 OneDrive 时 **`status` 保持为 `收集中`**，方便你白天随时继续往里贴链接；
+- **阶段 1B（手动一键整理为待筛选，`status: 待筛选`）**：`.github/workflows/stage1_organize.yml` 仅由你手动触发（GitHub Actions 或手机桌面图标），不重复搜集全网新闻，专门抓取你白天新贴入的微信文章、去重并整理格式，将 `status` 切换为 **`待筛选`**；
+- **阶段二（手机桌面图标一键排版推送，`status: 已推送`）**：`.github/workflows/stage2_publish.yml` 仅提取你在手机 Obsidian 勾选的 `- [x]`（含 `!` 重要标星）条目，自动完成近 7 天查重，生成：
   1. **GitHub Pages 手机一键复制页**（`docs/index.html`，固定网址，内置悬浮「一键复制排版」按钮）；
   2. **纯净版 `.html` 附件**，连同一键复制页直达链接和查重结果一并发送到你邮箱；
   3. 自动将 OneDrive 当日记录顶部 `status` 更新为 `已推送`。
@@ -85,7 +86,7 @@
      {"ref":"main"}
      ```
    - 长按该快捷方式 → **放置到主屏幕**。
-3. （可选）同理再建一个 **`阶段一整理`** 图标，把 URL 里的 `stage2_publish.yml` 换成 `stage1_enrich.yml` 即可。
+3. 同理再建一个 **`整理为待筛选`** 图标，把 URL 里的 `stage2_publish.yml` 换成 **`stage1_organize.yml`** 即可随时手动触发整理并切换为 `待筛选` 模式。
 
 ---
 

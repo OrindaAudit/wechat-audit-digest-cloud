@@ -1,0 +1,42 @@
+name: "Stage 1B - 手动整理为待筛选模式"
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "目标 Obsidian 日期 YYYY-MM-DD（留空默认北京时间今天）"
+        required: false
+        default: ""
+
+jobs:
+  organize-to-pending-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Enrich Obsidian note & set status to 待筛选
+        env:
+          ONEDRIVE_CLIENT_ID: ${{ secrets.ONEDRIVE_CLIENT_ID }}
+          ONEDRIVE_REFRESH_TOKEN: ${{ secrets.ONEDRIVE_REFRESH_TOKEN }}
+          ONEDRIVE_CLIENT_SECRET: ${{ secrets.ONEDRIVE_CLIENT_SECRET }}
+          ONEDRIVE_DIR: ${{ secrets.ONEDRIVE_DIR }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          python scripts/stage1_enrich.py \
+            --date "${{ github.event.inputs.date }}" \
+            --status "待筛选"

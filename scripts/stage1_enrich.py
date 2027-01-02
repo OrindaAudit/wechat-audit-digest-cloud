@@ -255,6 +255,12 @@ def main():
     parser = argparse.ArgumentParser(description="Stage 1: Merge & enrich daily digest note in OneDrive")
     parser.add_argument("--date", default="", help="Target date YYYY-MM-DD (default: today BJT)")
     parser.add_argument("--collected-json", default="", help="Optional JSON file from collect_news.mjs")
+    parser.add_argument(
+        "--status",
+        default="待筛选",
+        choices=["收集中", "待筛选"],
+        help="Target frontmatter status written back to OneDrive (default: 待筛选)",
+    )
     args = parser.parse_args()
 
     date_str = args.date.strip() or datetime.datetime.now(BJT).strftime("%Y-%m-%d")
@@ -286,18 +292,20 @@ def main():
     print("[Stage 1] Calling LLM to merge, classify and format checklist...")
     enriched_body = enrich_with_llm(date_str, cleaned_body, wx_details, collected_items)
 
-    final_md = build_frontmatter(date_str, status="待筛选") + enriched_body + "\n"
+    target_status = args.status.strip() or "待筛选"
+    final_md = build_frontmatter(date_str, status=target_status) + enriched_body + "\n"
     od.write_text(filename, final_md)
-    print(f"[Stage 1] Successfully wrote {filename} to OneDrive (status: 待筛选).")
+    print(f"[Stage 1] Successfully wrote {filename} to OneDrive (status: {target_status}).")
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         count = len(re.findall(r"^- \[[ xX]\] ", enriched_body, re.M))
+        mode_label = "整理为待筛选模式" if target_status == "待筛选" else "自动搜集并整理（保持收集中）"
         with open(summary_path, "a", encoding="utf-8") as f:
-            f.write(f"### 阶段一自动搜集与整理完成：{filename}\n")
+            f.write(f"### 阶段一{mode_label}完成：{filename}\n")
             f.write(f"- 云端搜集初筛：**{len(collected_items)} 条**\n")
             f.write(f"- 抓取 Obsidian 微信原文：**{len(wx_urls)} 篇**\n")
-            f.write(f"- 合并整理后总条目：**{count} 条**（已写入 OneDrive，状态 `待筛选`）\n")
+            f.write(f"- 合并整理后总条目：**{count} 条**（已写入 OneDrive，状态 `{target_status}`）\n")
 
 
 if __name__ == "__main__":

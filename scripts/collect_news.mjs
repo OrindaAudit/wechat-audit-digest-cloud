@@ -117,105 +117,78 @@ function buildSources() {
   const bd = q => `https://www.baidu.com/s?rtt=4&bsst=1&cl=2&tn=news&word=${encodeURIComponent(q)}`;
 
   return [
-    // 一、国内综合门户与财经实时快讯（5 路）
+    // 一、国内综合财经、科技与网络安全直连源（9 路）
     { type: 'cls', name: '财联社', url: 'https://www.cls.cn/subject/1321' },
     { type: '163', name: '网易科技', url: 'https://tech.163.com/special/00097UHL/tech_datalist.js' },
     { type: 'yicai', name: '第一财经快讯', url: 'https://www.yicai.com/api/ajax/getbrieflist?type=0&page=1&pagesize=25' },
+    { type: 'rss', name: '36氪', url: 'https://36kr.com/feed' },
+    { type: 'rss', name: '机器之心', url: 'https://www.jiqizhixin.com/rss' },
     { type: 'rss', name: '虎嗅', url: 'https://www.huxiu.com/rss/0.xml' },
     { type: 'rss', name: '钛媒体', url: 'https://www.tmtpost.com/rss.xml' },
+    { type: 'rss', name: '雷峰网', url: 'https://www.leiphone.com/feed' },
+    { type: 'rss', name: 'FreeBuf安全', url: 'https://www.freebuf.com/feed' },
 
-    // 二、国际审计、会计、财务与监管机构 RSS（12 路）
-    { type: 'rss', name: 'SEC Press Releases', url: 'https://www.sec.gov/news/pressreleases.rss' },
-    { type: 'rss', name: 'SEC Speeches & Statements', url: 'https://www.sec.gov/news/speeches-statements.rss' },
-    { type: 'rss', name: 'Accounting Today', url: 'https://www.accountingtoday.com/feed?rss=true' },
-    { type: 'rss', name: 'The CPA Journal', url: 'https://www.cpajournal.com/feed/' },
-    { type: 'rss', name: 'CFO Dive', url: 'https://www.cfodive.com/feeds/news/' },
-    { type: 'rss', name: 'Banking Dive', url: 'https://www.bankingdive.com/feeds/news/' },
-    { type: 'rss', name: 'CIO Dive', url: 'https://www.ciodive.com/feeds/news/' },
-    { type: 'rss', name: 'UK FCA News', url: 'https://www.fca.org.uk/news/rss.xml' },
-    { type: 'rss', name: 'European Commission Digital', url: 'https://digital-strategy.ec.europa.eu/en/rss.xml' },
-    { type: 'rss', name: 'NIST News', url: 'https://www.nist.gov/news-events/news/rss.xml' },
-    { type: 'rss', name: 'BIS Speeches', url: 'https://www.bis.org/doclist/cbspeeches.rss' },
-    { type: 'rss', name: 'BIS Research & Papers', url: 'https://www.bis.org/doclist/bis_fsi_publs.rss' },
-
-    // 三、全球 AI 实验室与大厂官方博客（10 路）
-    { type: 'rss', name: 'OpenAI News', url: 'https://openai.com/news/rss.xml' },
-    { type: 'rss', name: 'Anthropic News', url: 'https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml' },
-    { type: 'rss', name: 'Anthropic Engineering', url: 'https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml' },
-    { type: 'rss', name: 'Google DeepMind Blog', url: 'https://deepmind.google/blog/rss.xml' },
-    { type: 'rss', name: 'Google AI Blog', url: 'https://blog.google/technology/ai/rss/' },
-    { type: 'rss', name: 'Hugging Face Blog', url: 'https://huggingface.co/blog/feed.xml' },
-    { type: 'rss', name: 'NVIDIA Blog', url: 'https://blogs.nvidia.com/feed/' },
-    { type: 'rss', name: 'GitHub Blog', url: 'https://github.blog/feed/' },
-    { type: 'rss', name: 'AWS Machine Learning Blog', url: 'https://aws.amazon.com/blogs/machine-learning/feed/' },
-    { type: 'rss', name: 'Meta Engineering', url: 'https://engineering.fb.com/feed/' },
-
-    // 四、国际顶级科技、AI 工程媒体与领袖观点（12 路）
-    { type: 'rss', name: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
-    { type: 'rss', name: 'The Verge AI', url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
-    { type: 'rss', name: 'Ars Technica AI', url: 'https://feeds.arstechnica.com/arstechnica/technology-lab' },
-    { type: 'rss', name: 'MIT Technology Review', url: 'https://www.technologyreview.com/feed/' },
-    { type: 'rss', name: 'Wired AI', url: 'https://www.wired.com/feed/tag/ai/latest/rss' },
-    { type: 'rss', name: 'Hacker News (100+)', url: 'https://hnrss.org/frontpage?points=100' },
-    { type: 'rss', name: 'Simon Willison Weblog', url: 'https://simonwillison.net/atom/everything/' },
-    { type: 'rss', name: 'Import AI', url: 'https://importai.substack.com/feed' },
-    { type: 'rss', name: 'Latent Space', url: 'https://www.latent.space/feed' },
-    { type: 'rss', name: 'Ahead of AI', url: 'https://magazine.sebastianraschka.com/feed' },
-    { type: 'rss', name: 'One Useful Thing', url: 'https://www.oneusefulthing.org/feed' },
-    { type: 'rss', name: 'MarkTechPost', url: 'https://www.marktechpost.com/feed/' },
-
-    // 五、中文 AI 媒体、大厂技术团队与开发者/开源工具（18 路）
-    { type: 'rss', name: 'IT之家', url: 'https://www.ithome.com/rss/' },
+    // 二、中文 AI 媒体、国产大厂技术团队与开发者/安全源（13 路）
     { type: 'rss', name: '量子位', url: 'https://www.qbitai.com/feed' },
     { type: 'rss', name: 'InfoQ中文', url: 'https://www.infoq.cn/feed' },
+    { type: 'rss', name: 'IT之家', url: 'https://www.ithome.com/rss/' },
     { type: 'rss', name: '开源中国', url: 'https://www.oschina.net/news/rss' },
     { type: 'rss', name: 'HelloGitHub', url: 'https://hellogithub.com/rss' },
+    { type: 'rss', name: '安全客', url: 'https://api.anquanke.com/data/v1/rss' },
     { type: 'rss', name: '少数派', url: 'https://sspai.com/feed' },
-    { type: 'rss', name: '爱范儿', url: 'https://www.ifanr.com/feed' },
     { type: 'rss', name: '宝玉的博客', url: 'https://baoyu.io/feed.xml' },
     { type: 'rss', name: '美团技术团队', url: 'https://tech.meituan.com/feed/' },
     { type: 'rss', name: '字节跳动技术团队', url: 'https://wechat2rss.xlab.app/feed/4025ea55575daf8bfd8227e68b28d9638b073267.xml' },
     { type: 'rss', name: '阿里技术', url: 'https://wechat2rss.xlab.app/feed/6e1f9b775f7a5841ac1a94310f0478b45a02ec01.xml' },
     { type: 'rss', name: '腾讯技术工程', url: 'https://wechat2rss.xlab.app/feed/9685937b45fe9c7a526dbc32e4f24ba879a65b9a.xml' },
     { type: 'rss', name: '阮一峰的网络日志', url: 'https://www.ruanyifeng.com/blog/atom.xml' },
-    { type: 'rss', name: '潮流周刊', url: 'https://weekly.tw93.fun/rss.xml' },
-    { type: 'rss', name: 'Decohack', url: 'https://www.decohack.com/feed' },
-    { type: 'rss', name: 'DEX周刊', url: 'https://quail.ink/dingyi/feed/atom' },
-    { type: 'rss', name: 'V2EX程序员', url: 'https://www.v2ex.com/feed/programmer.xml' },
-    { type: 'hf', name: 'Hugging Face Daily Papers', url: 'https://huggingface.co/api/daily_papers' },
 
-    // 六、国内外网络安全与 AI 风险专项（13 路）
-    { type: 'rss', name: '安全客', url: 'https://api.anquanke.com/data/v1/rss' },
+    // 三、10 路 Google News 中文专项定向检索（重点深挖中国审计科技、数智财会、国产 AI 与国内监管政策）
+    { type: 'rss', name: 'GoogleNews-ZH-中国审计科技与数智审计', url: gn('(数智审计 OR 大数据审计 OR AI审计 OR 智能审计 OR 审计大模型 OR 审计智能体 OR 智慧审计) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-审计署与内审数字化', url: gn('(审计署 OR 政府审计 OR 内部审计 OR 央企审计 OR 国企审计) (数字化 OR 人工智能 OR 大数据 OR AI OR 智能体 OR 系统) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-注协与事务所AI转型', url: gn('(中注协 OR 会计师事务所 OR 注册会计师 OR 审计底稿 OR 电子函证) (AI OR 大模型 OR 智能体 OR 数字化 OR 科技 OR 系统) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-数智财会与财务科技', url: gn('(财务大模型 OR AI财务 OR 智能财税 OR 财务共享 OR 电子凭证 OR 数据资产入表 OR 财报大模型 OR 司库数字化) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-中国准则与财政监管', url: gn('(财政部 OR 中注协 OR 证监会 OR 交易所) (会计准则 OR 审计准则 OR 可持续披露 OR 内部控制 OR 信息技术 OR 监管通报) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-国产大模型与政企AI', url: gn('(DeepSeek OR 通义千问 OR 豆包 OR 混元 OR 文心 OR 智谱 OR Kimi OR MiniMax OR 华为昇腾 OR 蚂蚁数科) (发布 OR 开源 OR 模型 OR 智能体 OR OCR OR 算力) when:1d') },
+    { type: 'rss', name: 'GoogleNews-ZH-中国AI政策与数据局', url: gn('(国家数据局 OR 工信部 OR 网信办 OR 人工智能法 OR 数据基础设施 OR 算力 OR 人工智能+) (政策 OR 印发 OR 征求意见 OR 规划 OR 试点) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-中国AI安全与金融风控', url: gn('(AI造假 OR 深度伪造 OR 数据泄露 OR 金融网络安全 OR 银行AI OR 银企直联 OR ERP安全 OR 反舞弊) (中国 OR 央行 OR 金融监管 OR 银行 OR 企业) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-国内审计财会研究与活动', url: gn('(数智审计 OR 财会数字化 OR 企业AI OR AI治理) (白皮书 OR 研究报告 OR 论坛 OR 峰会 OR 观点 OR 访谈) when:2d') },
+    { type: 'rss', name: 'GoogleNews-ZH-国内财经科技快讯', url: gn('(大模型 OR 智能体 OR AI开源 OR OCR OR MCP OR 算力) (财联社 OR 第一财经 OR 36氪 OR 机器之心 OR 科创板日报 OR 界面新闻) when:1d') },
+
+    // 四、4 路百度资讯错峰检索（专补国内部委、注协、数智审计与中文 AI 热点，间隔 1.5s）
+    { type: 'baidu', name: 'BaiduNews-大数据与AI审计', url: bd('大数据审计 AI') },
+    { type: 'baidu', name: 'BaiduNews-事务所与数智审计', url: bd('会计师事务所 人工智能 审计') },
+    { type: 'baidu', name: 'BaiduNews-财政准则与数据政策', url: bd('财政部 国家数据局 人工智能') },
+    { type: 'baidu', name: 'BaiduNews-国产大模型与安全风控', url: bd('国产大模型 数据安全 金融风控') },
+
+    // 五、精选国际核心审计/会计/监管机构 RSS（7 路）
+    { type: 'rss', name: 'SEC Press Releases', url: 'https://www.sec.gov/news/pressreleases.rss' },
+    { type: 'rss', name: 'Accounting Today', url: 'https://www.accountingtoday.com/feed?rss=true' },
+    { type: 'rss', name: 'The CPA Journal', url: 'https://www.cpajournal.com/feed/' },
+    { type: 'rss', name: 'CFO Dive', url: 'https://www.cfodive.com/feeds/news/' },
+    { type: 'rss', name: 'UK FCA News', url: 'https://www.fca.org.uk/news/rss.xml' },
+    { type: 'rss', name: 'NIST News', url: 'https://www.nist.gov/news-events/news/rss.xml' },
+    { type: 'rss', name: 'BIS Research & Papers', url: 'https://www.bis.org/doclist/bis_fsi_publs.rss' },
+
+    // 六、精选全球头部 AI 实验室官方博客（6 路）
+    { type: 'rss', name: 'OpenAI News', url: 'https://openai.com/news/rss.xml' },
+    { type: 'rss', name: 'Anthropic News', url: 'https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml' },
+    { type: 'rss', name: 'Google DeepMind Blog', url: 'https://deepmind.google/blog/rss.xml' },
+    { type: 'rss', name: 'Google AI Blog', url: 'https://blog.google/technology/ai/rss/' },
+    { type: 'rss', name: 'Hugging Face Blog', url: 'https://huggingface.co/blog/feed.xml' },
+    { type: 'rss', name: 'NVIDIA Blog', url: 'https://blogs.nvidia.com/feed/' },
+
+    // 七、精选国际科技与安全核心源（5 路）
+    { type: 'rss', name: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
+    { type: 'rss', name: 'MIT Technology Review', url: 'https://www.technologyreview.com/feed/' },
     { type: 'rss', name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/feed/' },
     { type: 'rss', name: 'The Hacker News', url: 'https://feeds.feedburner.com/TheHackersNews' },
-    { type: 'rss', name: 'Krebs on Security', url: 'https://krebsonsecurity.com/feed/' },
-    { type: 'rss', name: 'Schneier on Security', url: 'https://www.schneier.com/feed/atom/' },
-    { type: 'rss', name: 'Dark Reading', url: 'https://www.darkreading.com/rss.xml' },
-    { type: 'rss', name: 'SecurityWeek', url: 'https://www.securityweek.com/feed/' },
     { type: 'rss', name: 'CISA Advisories', url: 'https://www.cisa.gov/cybersecurity-advisories/all.xml' },
-    { type: 'rss', name: 'Cybersecurity Dive', url: 'https://www.cybersecuritydive.com/feeds/news/' },
-    { type: 'rss', name: 'Microsoft Security Blog', url: 'https://www.microsoft.com/en-us/security/blog/feed/' },
-    { type: 'rss', name: 'Cloudflare Blog', url: 'https://blog.cloudflare.com/rss/' },
-    { type: 'rss', name: 'Google Threat Intelligence', url: 'https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/' },
-    { type: 'rss', name: '404 Media', url: 'https://www.404media.co/rss/' },
 
-    // 七、10 路双语 Google News 错峰定向检索（中文 5 路 + 英文 5 路，兼顾国内与全球热点）
-    { type: 'rss', name: 'GoogleNews-ZH-AI模型与技术', url: gn('(大模型 OR 智能体 OR AI开源 OR OCR OR MCP OR 算力) (财联社 OR 网易 OR 腾讯 OR 第一财经 OR 36氪 OR 机器之心 OR 科创板日报) when:1d') },
-    { type: 'rss', name: 'GoogleNews-ZH-数据政策与监管', url: gn('(人工智能法 OR 国家数据局 OR 数据基础设施 OR 数据资产 OR 网信办 OR 工信部 OR Token券 OR 数智化) when:1d') },
-    { type: 'rss', name: 'GoogleNews-ZH-AI安全与涉IT风险', url: gn('(AI攻击 OR 银企直联 OR ERP安全 OR 数据泄露 OR AI造假 OR 信息系统审计 OR 金融网络安全) when:1d') },
-    { type: 'rss', name: 'GoogleNews-ZH-数智审计财会与观点', url: gn('(数智审计 OR 大数据审计 OR 中注协 OR 电子凭证 OR 财务共享 OR AI职场 OR 审计智能化) when:1d') },
-    { type: 'rss', name: 'GoogleNews-ZH-行业领袖观点', url: gn('(AI OR 大模型 OR 智能体) (观点 OR 演讲 OR 访谈 OR 警告 OR 预测) (安全 OR 金融 OR 审计 OR 企业 OR 监管) when:1d') },
-    { type: 'rss', name: 'GoogleNews-EN-AIModelsAgents', url: gn('(LLM OR "AI model" OR "AI agent" OR "open-weight" OR "open source AI" OR MCP OR OCR) (OpenAI OR Anthropic OR Google OR Meta OR NVIDIA OR DeepSeek OR Microsoft OR GitHub) when:1d', 'en-US', 'US', 'US:en') },
-    { type: 'rss', name: 'GoogleNews-EN-CyberAIRisk', url: gn('("AI cyberattack" OR "AI-powered" OR "data breach" OR ransomware OR "ERP" OR "banking" cyberattack OR "AI fraud") when:1d', 'en-US', 'US', 'US:en') },
-    { type: 'rss', name: 'GoogleNews-EN-AuditBig4', url: gn('(IAASB OR PCAOB OR AICPA OR IFRS OR ISACA OR IIA OR FRC OR PwC OR Deloitte OR EY OR KPMG) (AI OR audit OR digital OR cyber OR automation OR accounting) when:1d', 'en-US', 'US', 'US:en') },
-    { type: 'rss', name: 'GoogleNews-EN-AIRegulation', url: gn('("AI Act" OR "AI regulation" OR "AI governance" OR "data privacy" OR NIST OR FCA OR SEC) (AI OR "artificial intelligence" OR agent OR financial) when:1d', 'en-US', 'US', 'US:en') },
-    { type: 'rss', name: 'GoogleNews-EN-ViewsWorkforce', url: gn('(AI OR "AI agents") (CEO OR survey OR report OR workforce OR CFO OR "enterprise adoption" OR productivity) when:1d', 'en-US', 'US', 'US:en') },
-
-    // 八、4 路百度资讯错峰检索（专补国内部委、注协、地方政策、数智审计与中文 AI 热点，间隔 1.5s）
-    { type: 'baidu', name: 'BaiduNews-国内部委与数据政策', url: bd('国家数据局 人工智能') },
-    { type: 'baidu', name: 'BaiduNews-数智审计与注协', url: bd('数智审计 注册会计师') },
-    { type: 'baidu', name: 'BaiduNews-中文AI模型与开源', url: bd('大模型 开源 智能体') },
-    { type: 'baidu', name: 'BaiduNews-AI安全与金融风控', url: bd('AI 网络安全 数据泄露') }
+    // 八、3 路英文 Google News 精选（仅保留国际准则/四大、重磅模型与重大安全监管）
+    { type: 'rss', name: 'GoogleNews-EN-AuditBig4', url: gn('(IAASB OR PCAOB OR AICPA OR IFRS OR ISSB OR ISACA OR IIA OR PwC OR Deloitte OR EY OR KPMG) (AI OR audit OR digital OR automation OR accounting) when:1d', 'en-US', 'US', 'US:en') },
+    { type: 'rss', name: 'GoogleNews-EN-AIModelsAgents', url: gn('(LLM OR "AI model" OR "AI agent" OR "open-weight" OR MCP OR OCR) (OpenAI OR Anthropic OR Google OR Meta OR NVIDIA OR DeepSeek OR Microsoft) when:1d', 'en-US', 'US', 'US:en') },
+    { type: 'rss', name: 'GoogleNews-EN-CyberAIRegulation', url: gn('("AI Act" OR "AI regulation" OR "AI cyberattack" OR "AI fraud" OR "data breach" OR NIST OR SEC) (AI OR financial OR audit OR enterprise) when:1d', 'en-US', 'US', 'US:en') }
   ];
 }
 
@@ -408,7 +381,9 @@ function isDuplicateTitle(title, existingTitles) {
   return false;
 }
 
-const SIGNAL_RE = /AI|大模型|模型|智能体|Agent|算力|芯片|GPU|开源|OCR|MCP|LLM|DeepSeek|Claude|Gemini|OpenAI|Anthropic|DeepMind|GPT|混元|通义|豆包|百灵|文心|审计|会计|财会|财报|财务|数据|隐私|安全|漏洞|木马|黑客|网攻|泄露|密码|监管|通报|处罚|工信部|网信办|数据局|财政部|证监会|注协|Token|词元|电子凭证|合规|算法|人工智能|artificial intelligence|cyber|ransomware|breach|vulnerability|zero-day|CVE|privacy|GDPR|AI Act|NIST|CISA|audit|accounting|CPA|CFO|SEC|IAASB|PCAOB|IFRS|ISACA|IIA|FCA|BIS|fintech|compliance|governance|encryption|cryptography|ERP|银行|金融|职场|办公/i;
+const SIGNAL_RE = /AI|大模型|模型|智能体|Agent|算力|芯片|GPU|开源|OCR|MCP|LLM|DeepSeek|Claude|Gemini|OpenAI|Anthropic|DeepMind|GPT|混元|通义|豆包|百灵|文心|智谱|Kimi|MiniMax|昇腾|蚂蚁数科|审计|会计|财会|财报|财务|财税|司库|函证|底稿|内审|事务所|数据|隐私|安全|漏洞|木马|黑客|网攻|泄露|密码|反舞弊|监管|通报|处罚|工信部|网信办|数据局|财政部|审计署|证监会|注协|Token|词元|电子凭证|合规|算法|人工智能|artificial intelligence|cyber|ransomware|breach|vulnerability|zero-day|CVE|privacy|GDPR|AI Act|NIST|CISA|audit|accounting|CPA|CFO|SEC|IAASB|PCAOB|IFRS|ISSB|ISACA|IIA|FCA|BIS|fintech|compliance|governance|encryption|cryptography|ERP|银行|金融|职场|办公/i;
+
+const AUDIT_TECH_PRIORITY_RE = /审计|注协|事务所|底稿|函证|会计准则|审计准则|审计署|内审|财政部|财会|财务共享|财务大模型|智能财税|电子凭证|数据资产|入表|反舞弊|内控|ITGC|合规科技|RegTech|可持续披露|IAASB|PCAOB|IFRS|ISSB/i;
 
 function isChineseText(s) {
   return /[\u4e00-\u9fff]/.test(String(s || ''));
@@ -419,26 +394,35 @@ function prefilterRawItems(rawItems, windowRange) {
   const perSourceCount = new Map();
   const zhKept = [];
   const enKept = [];
-  // 先按时间倒序，单来源上限 5 条；中英文分池配额（中文最多 65 + 英文最多 55），防止北京时间下午的中文快讯因时差挤掉欧美隔夜重要英文资讯
-  const ordered = [...rawItems].sort((a, b) => (b.pubMs || 0) - (a.pubMs || 0));
+  // 优先保留命中审计/财会科技核心词的条目，再按时间倒序；中文配额 90 条、英文配额 30 条（3:1 突出国内与审计科技）
+  const ordered = [...rawItems].sort((a, b) => {
+    const pa = AUDIT_TECH_PRIORITY_RE.test(a.title + ' ' + a.snippet) ? 1 : 0;
+    const pb = AUDIT_TECH_PRIORITY_RE.test(b.title + ' ' + b.snippet) ? 1 : 0;
+    if (pb !== pa) return pb - pa;
+    return (b.pubMs || 0) - (a.pubMs || 0);
+  });
   for (const it of ordered) {
     if (it.pubMs !== null && (it.pubMs < windowRange.startMs - 15 * 60 * 1000 || it.pubMs > windowRange.endMs + 3600 * 1000)) {
       continue;
     }
-    if (!SIGNAL_RE.test(it.title + ' ' + it.snippet)) continue;
+    const text = it.title + ' ' + it.snippet;
+    if (!SIGNAL_RE.test(text)) continue;
     if (isDuplicateTitle(it.title, seen)) continue;
+    const isZh = isChineseText(it.title);
+    const isAuditCore = AUDIT_TECH_PRIORITY_RE.test(text);
     const srcKey = it.source || 'unknown';
     const curCnt = perSourceCount.get(srcKey) || 0;
-    if (curCnt >= 5) continue;
-    const isZh = isChineseText(it.title);
-    if (isZh && zhKept.length >= 65) continue;
-    if (!isZh && enKept.length >= 55) continue;
+    const srcLimit = isZh && isAuditCore ? 8 : 5;
+    if (curCnt >= srcLimit) continue;
+    if (isZh && zhKept.length >= 90) continue;
+    if (!isZh && enKept.length >= 30) continue;
     perSourceCount.set(srcKey, curCnt + 1);
     seen.push(normalizeText(it.title));
     if (isZh) zhKept.push(it);
     else enKept.push(it);
   }
-  console.log(`[INFO] Bilingual prefilter split: ZH=${zhKept.length}, EN=${enKept.length}`);
+  const auditCoreCnt = zhKept.filter(x => AUDIT_TECH_PRIORITY_RE.test(x.title + ' ' + x.snippet)).length;
+  console.log(`[INFO] Prefilter split: ZH=${zhKept.length} (audit/finance core=${auditCoreCnt}), EN=${enKept.length}`);
   return [...zhKept, ...enKept];
 }
 
@@ -507,10 +491,14 @@ async function curateWithGemini(candidates, windowRange) {
     desc: c.snippet.slice(0, 220)
   }));
 
-  const prompt = `你是微信公众号「数智审计.init」的每日资讯初筛编辑。请从下方抓取到的原始新闻线索中，严格按以下规则筛选出 12～22 条高质量、兼顾国内与国际视野、属于「${windowRange.label}」窗口的资讯，输出纯 JSON 数组（不要输出任何解释文字）。
+  const prompt = `你是微信公众号「数智审计.init」的每日资讯初筛编辑。请从下方抓取到的原始新闻线索中，严格按以下规则筛选出 12～22 条高质量、属于「${windowRange.label}」窗口的资讯，输出纯 JSON 数组（不要输出任何解释文字）。
+
+【地域与领域权重（必须优先遵守）】
+- **以中国国内新闻为主（建议占总条数的 70%～80%）**，特别优先收录**与中国审计相关的科技新闻**：包括大数据审计、AI/智能体审计、审计署与政府审计数字化、央国企内审数智化、中注协与会计师事务所 AI 转型/底稿/电子函证科技应用、数智财会/智能财税/财务共享/电子凭证/数据资产入表、中国财政部/证监会/国家数据局/网信办/工信部相关政策法规与涉 IT 监管、国产大模型/开源工具在政企与财审领域的实质进展，以及国内 AI 安全与金融反舞弊风控。
+- **国际新闻严控在 20%～30%（约 3～6 条）**：只精选真正具有全球重大影响力的前沿大模型/技术发布、国际审计与会计准则动态（IAASB / PCAOB / IFRS / ISSB 等）或重大安全/监管事件；不要堆砌一般性的海外科技或企业花边新闻。
 
 【核心选题红线（必须严格执行）】
-1. 重点收录与「数智审计 / 数智财会 / AI 技术与模型 / 可用工具 / AI 与网络安全风控 / 数据与 AI 立法监管政策 / 权威行业观点 / 审计数字化与 AI 职场」强相关的新闻，**同时正常收录境内外审计准则、会计准则（CAS / IFRS / ISA / PCAOB / AICPA / ISSB 等）及其相关官方要求、修订、解释与应用指南**。
+1. 重点收录与「中国数智审计 / 审计科技 / 数智财会 / AI 技术与模型 / 可用工具 / AI 与网络安全风控 / 数据与 AI 立法监管政策 / 权威行业观点 / 审计数字化与 AI 职场」强相关的新闻，**同时正常收录境内外审计准则、会计准则（CAS / IFRS / ISA / PCAOB / AICPA / ISSB 等）及其相关官方要求、修订、解释与应用指南**。
 2. 严禁收录纯传统事务性审计/财会杂讯（如常规中标、日常人事、普通年报财报处罚）、娱乐八卦、手机/汽车/家电消费新闻。
 3. 证监/财政/注协监管处罚仅收录明确涉及 IT 审计、信息系统控制、电子底稿/函证或 AI 造假的案件；切忌仅因公司名字含“智能/科技/数据”就误收。
 4. 技术/模型类只收实质性技术进步、开源或商用新模型、实用框架与算力突破；剔除无技术进步意义的商业博弈翻车评测、噱头榜单和纯股价/ETF 涨跌快讯。
